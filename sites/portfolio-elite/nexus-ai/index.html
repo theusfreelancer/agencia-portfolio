@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — Inteligência Artificial & Automação Empresarial</title>
+<meta name="description" content="NEXUS AI — Plataforma de inteligência artificial para automação empresarial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050510;--bg2:#0a0a1f;--accent:#00f0ff;--accent2:#7b2fff;--accent3:#ff2d78;--text:#e8e8f0;--text-dim:#8888a0;--font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+
+/* Canvas background */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,16,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,240,255,.1);}
+.nav-logo{font-family:var(--mono);font-size:1.1rem;font-weight:400;letter-spacing:.1em;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.5rem;}
+.nav-logo::before{content:' ';display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.85rem;transition:color .3s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{padding:.6rem 1.5rem;background:transparent;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .3s;font-family:var(--mono);}
+.nav-cta:hover{background:var(--accent);color:var(--bg);}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:8rem 3rem 4rem;overflow:hidden;}
+.hero-content{max-width:900px;text-align:center;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.05);font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:2rem;letter-spacing:.1em;}
+.hero-title{font-size:clamp(3rem,7vw,6.5rem);font-weight:700;line-height:1.05;margin-bottom:1.5rem;background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-subtitle{font-size:1.1rem;color:var(--text-dim);max-width:600px;margin:0 auto 3rem;line-height:1.7;}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{padding:1rem 2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;font-family:var(--mono);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,240,255,.3);}
+.btn-secondary{padding:1rem 2.5rem;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--text);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;font-family:var(--mono);}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:flex;gap:4rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;}
+.hero-stat-value{font-size:2rem;font-weight:700;color:var(--accent);font-family:var(--mono);}
+.hero-stat-label{font-size:.7rem;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-top:.3rem;}
+
+/* Product Demo Section */
+.demo-section{padding:6rem 3rem;background:var(--bg2);position:relative;}
+.demo-container{max-width:1200px;margin:0 auto;}
+.demo-header{text-align:center;margin-bottom:4rem;}
+.demo-header h2{font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin-bottom:1rem;}
+.demo-header p{color:var(--text-dim);max-width:600px;margin:0 auto;}
+.demo-tabs{display:flex;gap:.5rem;justify-content:center;margin-bottom:3rem;flex-wrap:wrap;}
+.demo-tab{padding:.7rem 1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text-dim);font-size:.8rem;cursor:pointer;transition:all .3s;font-family:var(--mono);}
+.demo-tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+.demo-panel{display:none;background:rgba(10,10,31,.8);border:1px solid rgba(0,240,255,.2);border-radius:8px;overflow:hidden;}
+.demo-panel.active{display:block;}
+.demo-panel-header{padding:1rem 1.5rem;background:rgba(0,240,255,.05);border-bottom:1px solid rgba(0,240,255,.2);display:flex;align-items:center;gap:1rem;font-family:var(--mono);font-size:.8rem;color:var(--text-dim);}
+.demo-dot{width:10px;height:10px;border-radius:50%;}
+.demo-panel-body{padding:2rem;min-height:400px;}
+/* Dashboard mock */
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+.dash-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);padding:1.5rem;border-radius:6px;}
+.dash-card-label{font-size:.7rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.dash-card-value{font-size:1.8rem;font-weight:700;font-family:var(--mono);}
+.dash-card-change{font-size:.75rem;color:#00ff88;margin-top:.3rem;}
+.dash-chart{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:1.5rem;height:200px;position:relative;overflow:hidden;}
+.dash-bars{display:flex;align-items:flex-end;gap:8px;height:100%;padding-top:1rem;}
+.dash-bar{flex:1;background:linear-gradient(to top,var(--accent2),var(--accent));border-radius:3px 3px 0 0;transition:height 1s ease;position:relative;}
+.dash-bar:hover{filter:brightness(1.3);}
+/* Chat demo */
+.chat-container{max-width:600px;margin:0 auto;}
+.chat-messages{height:300px;overflow-y:auto;padding:1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;margin-bottom:1rem;}
+.chat-msg{padding:.8rem 1rem;border-radius:8px;margin-bottom:.8rem;max-width:80%;font-size:.9rem;line-height:1.5;}
+.chat-msg.user{background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.2);margin-left:auto;}
+.chat-msg.ai{background:rgba(123,47,255,.1);border:1px solid rgba(123,47,255,.2);}
+.chat-input-row{display:flex;gap:.5rem;}
+.chat-input{flex:1;padding:.8rem 1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:var(--font);font-size:.9rem;border-radius:6px;}
+.chat-input:focus{outline:none;border-color:var(--accent);}
+.chat-send{padding:.8rem 1.5rem;background:var(--accent);color:var(--bg);border:none;cursor:pointer;font-family:var(--mono);font-size:.8rem;border-radius:6px;transition:all .3s;}
+.chat-send:hover{background:var(--accent2);color:#fff;}
+
+/* Features */
+.features{padding:6rem 3rem;}
+.features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.feature-card{padding:2.5rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;transition:all .4s;position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:transform .4s;transform-origin:left;}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-card:hover{border-color:rgba(0,240,255,.3);transform:translateY(-4px);}
+.feature-icon{font-size:2rem;margin-bottom:1.5rem;}
+.feature-title{font-size:1.2rem;font-weight:600;margin-bottom:.8rem;}
+.feature-desc{color:var(--text-dim);font-size:.9rem;line-height:1.6;}
+
+/* Solutions */
+.solutions{padding:6rem 3rem;background:var(--bg2);}
+.solutions-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;}
+.solution-card{padding:3rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;display:flex;gap:2rem;align-items:flex-start;transition:all .4s;}
+.solution-card:hover{border-color:rgba(0,240,255,.3);}
+.solution-number{font-family:var(--mono);font-size:3rem;font-weight:700;color:rgba(0,240,255,.2);line-height:1;}
+.solution-title{font-size:1.3rem;font-weight:600;margin-bottom:.8rem;}
+.solution-desc{color:var(--text-dim);font-size:.9rem;line-height:1.6;}
+
+/* CTA */
+.cta{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,240,255,.1) 0%,transparent 60%);}
+.cta-title{font-size:clamp(2rem,5vw,4rem);font-weight:700;margin-bottom:1.5rem;position:relative;}
+.cta-subtitle{color:var(--text-dim);max-width:500px;margin:0 auto 3rem;position:relative;}
+.cta-form{display:flex;gap:1rem;justify-content:center;max-width:500px;margin:0 auto;position:relative;flex-wrap:wrap;}
+.cta-input{flex:1;padding:1rem 1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:var(--font);font-size:.9rem;border-radius:6px;min-width:250px;}
+.cta-input:focus{outline:none;border-color:var(--accent);}
+.cta-submit{padding:1rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-family:var(--mono);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;transition:all .3s;}
+.cta-submit:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,240,255,.3);}
+
+/* Footer */
+.footer{padding:3rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--mono);font-size:.9rem;color:var(--accent);}
+.footer-text{font-size:.75rem;color:var(--text-dim);}
+
+@media(max-width:768px){
+.nav-links{display:none;}
+.hero-stats{gap:2rem;}
+.dash-grid{grid-template-columns:repeat(2,1fr);}
+.features-grid{grid-template-columns:1fr;}
+.solutions-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<nav class="nav">
+  <a href="#" class="nav-logo">NEXUS AI</a>
+  <ul class="nav-links">
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#features">Funcionalidades</a></li>
+    <li><a href="#solutions">Soluções</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Solicitar Demo</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">● NEXUS AI v3.0 — Nova Geração</div>
+    <h1 class="hero-title">Inteligência que<br>transforma negócios</h1>
+    <p class="hero-subtitle">Plataforma de IA empresarial que automatiza processos, analisa dados em tempo real e escala operações com precisão cirúrgica.</p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">Ver Demonstração</a>
+      <a href="#cta" class="btn-secondary">Falar com Especialista</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-value">99.7%</div><div class="hero-stat-label">Precisão</div></div>
+      <div><div class="hero-stat-value">10x</div><div class="hero-stat-label">Mais Rápido</div></div>
+      <div><div class="hero-stat-value">500+</div><div class="hero-stat-label">Empresas</div></div>
+      <div><div class="hero-stat-value">24/7</div><div class="hero-stat-label">Disponível</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="demo-container">
+    <div class="demo-header">
+      <h2>Experimente a <span style="color:var(--accent)">plataforma</span></h2>
+      <p>Interaja com nossa demonstração ao vivo. Explore dashboard, chatbot e análises preditivas.</p>
+    </div>
+    <div class="demo-tabs">
+      <button class="demo-tab active" data-tab="dashboard">Dashboard</button>
+      <button class="demo-tab" data-tab="chat">Chatbot IA</button>
+      <button class="demo-tab" data-tab="analytics">Analytics</button>
+    </div>
+    <div class="demo-panel active" id="panel-dashboard">
+      <div class="demo-panel-header"><span class="demo-dot" style="background:#ff5f57"></span><span class="demo-dot" style="background:#febc2e"></span><span class="demo-dot" style="background:#28c840"></span>nexus-dashboard.app</div>
+      <div class="demo-panel-body">
+        <div class="dash-grid">
+          <div class="dash-card"><div class="dash-card-label">Receita Mensal</div><div class="dash-card-value" style="color:var(--accent)">R$ 2.4M</div><div class="dash-card-change">↑ 23.5% vs mês anterior</div></div>
+          <div class="dash-card"><div class="dash-card-label">Automações Ativas</div><div class="dash-card-value" style="color:var(--accent2)">1,247</div><div class="dash-card-change">↑ 89 novas esta semana</div></div>
+          <div class="dash-card"><div class="dash-card-label">Tempo Economizado</div><div class="dash-card-value" style="color:#00ff88">4,892h</div><div class="dash-card-change">↑ 340h esta semana</div></div>
+          <div class="dash-card"><div class="dash-card-label">Acurácia IA</div><div class="dash-card-value" style="color:var(--accent3)">99.7%</div><div class="dash-card-change">↑ 0.3% melhoria</div></div>
+        </div>
+        <div class="dash-chart">
+          <div class="dash-bars" id="dashBars"></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-panel" id="panel-chat">
+      <div class="demo-panel-header"><span class="demo-dot" style="background:#ff5f57"></span><span class="demo-dot" style="background:#febc2e"></span><span class="demo-dot" style="background:#28c840"></span>nexus-chat.app</div>
+      <div class="demo-panel-body">
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg ai">Olá! Sou o assistente NEXUS. Como posso ajudar sua empresa hoje?</div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-panel" id="panel-analytics">
+      <div class="demo-panel-header"><span class="demo-dot" style="background:#ff5f57"></span><span class="demo-dot" style="background:#febc2e"></span><span class="demo-dot" style="background:#28c840"></span>nexus-analytics.app</div>
+      <div class="demo-panel-body">
+        <div class="dash-grid">
+          <div class="dash-card"><div class="dash-card-label">Previsão de Vendas</div><div class="dash-card-value" style="color:var(--accent)">+34%</div><div class="dash-card-change">Próximo trimestre</div></div>
+          <div class="dash-card"><div class="dash-card-label">Churn Rate</div><div class="dash-card-value" style="color:#00ff88">1.2%</div><div class="dash-card-change">↓ 0.8% vs média</div></div>
+          <div class="dash-card"><div class="dash-card-label">NPS Score</div><div class="dash-card-value" style="color:var(--accent2)">87</div><div class="dash-card-change">↑ 12 pontos</div></div>
+          <div class="dash-card"><div class="dash-card-label">ROI Campanhas</div><div class="dash-card-value" style="color:var(--accent3)">4.2x</div><div class="dash-card-change">↑ 0.7x vs anterior</div></div>
+        </div>
+        <div class="dash-chart">
+          <div class="dash-bars" id="analyticsBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div style="max-width:1200px;margin:0 auto 3rem;text-align:center;">
+    <h2 style="font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin-bottom:1rem;">Funcionalidades <span style="color:var(--accent)">avançadas</span></h2>
+    <p style="color:var(--text-dim);max-width:600px;margin:0 auto;">Tudo que sua empresa precisa para operar com inteligência de última geração.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🧠</div><h3 class="feature-title">Machine Learning</h3><p class="feature-desc">Modelos treinados com seus dados para previsões precisas e recomendações personalizadas.</p></div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><h3 class="feature-title">Automação de Processos</h3><p class="feature-desc">Elimine tarefas repetitivas com workflows inteligentes que aprendem e se adaptam.</p></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><h3 class="feature-title">Analytics Preditivo</h3><p class="feature-desc">Antecipe tendências de mercado e comportamento do cliente com modelos preditivos.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><h3 class="feature-title">Segurança Enterprise</h3><p class="feature-desc">Criptografia end-to-end, compliance SOC2 e GDPR. Seus dados sempre protegidos.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔗</div><h3 class="feature-title">Integrações</h3><p class="feature-desc">Conecte com 200+ ferramentas: Salesforce, HubSpot, Slack, Zapier e muito mais.</p></div>
+    <div class="feature-card"><div class="feature-icon">📈</div><h3 class="feature-title">Escalabilidade</h3><p class="feature-desc">Infraestrutura cloud que escala automaticamente conforme a demanda da sua operação.</p></div>
+  </div>
+</section>
+
+<section class="solutions" id="solutions">
+  <div style="max-width:1200px;margin:0 auto 3rem;">
+    <h2 style="font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin-bottom:1rem;">Soluções por <span style="color:var(--accent)">segmento</span></h2>
+    <p style="color:var(--text-dim);max-width:600px;">Implementações personalizadas para cada desafio de negócio.</p>
+  </div>
+  <div class="solutions-grid">
+    <div class="solution-card"><div class="solution-number">01</div><div><h3 class="solution-title">Varejo & E-commerce</h3><p class="solution-desc">Recomendações personalizadas, previsão de demanda e otimização de preços em tempo real.</p></div></div>
+    <div class="solution-card"><div class="solution-number">02</div><div><h3 class="solution-title">Financeiro & Banking</h3><p class="solution-desc">Detecção de fraude, análise de crédito e automação de processos regulatórios.</p></div></div>
+    <div class="solution-card"><div class="solution-number">03</div><div><h3 class="solution-title">Saúde & Pharma</h3><p class="solution-desc">Diagnóstico assistido, análise de prontuários e otimização de ensaios clínicos.</p></div></div>
+    <div class="solution-card"><div class="solution-number">04</div><div><h3 class="solution-title">Indústria & Manufatura</h3><p class="solution-desc">Manutenção preditiva, controle de qualidade visual e otimização de cadeia de suprimentos.</p></div></div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <h2 class="cta-title">Pronto para transformar<br>sua operação?</h2>
+  <p class="cta-subtitle">Agende uma demonstração personalizada com nossa equipe de especialistas.</p>
+  <form class="cta-form" onsubmit="event.preventDefault();alert('Solicitação enviada! Nossa equipe entrará em contato.');">
+    <input class="cta-input" type="email" placeholder="seu@email.com" required>
+    <button class="cta-submit" type="submit">Solicitar Demo</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">NEXUS AI © 2026</div>
+  <div class="footer-text">Desenvolvido pela Agência NEXUS</div>
+</footer>
+
+<script>
+// Canvas particles
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<80;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*2+1,o:Math.random()*.5+.2});}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(0,240,255,${p.o})`;ctx.fill();});requestAnimationFrame(animate);}
+animate();
+
+// Demo tabs
+document.querySelectorAll('.demo-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.demo-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.demo-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Dashboard bars
+function genBars(containerId,count){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  for(let i=0;i<count;i++){
+    const bar=document.createElement('div');
+    bar.className='dash-bar';
+    bar.style.height=Math.random()*60+20+'%';
+    bar.style.animationDelay=i*.1+'s';
+    c.appendChild(bar);
+  }
+}
+genBars('dashBars',24);
+genBars('analyticsBars',24);
+
+// Chat
+const responses=['Com base nos seus dados, identifiquei 3 oportunidades de otimização no processo de vendas.','A análise preditiva indica um aumento de 23% na demanda para o próximo trimestre.','Recomendo automatizar o fluxo de onboarding para reduzir o tempo de ativação em 40%.','Identifiquei padrões anômalos na cadeia de suprimentos. Deseja ver o relatório detalhado?','Nossa IA processou 1.2M de registros e encontrou 7 insights acionáveis para sua operação.'];
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  const container=document.getElementById('chatMessages');
+  const userMsg=document.createElement('div');
+  userMsg.className='chat-msg user';
+  userMsg.textContent=msg;
+  container.appendChild(userMsg);
+  input.value='';
+  container.scrollTop=container.scrollHeight;
+  setTimeout(()=>{
+    const aiMsg=document.createElement('div');
+    aiMsg.className='chat-msg ai';
+    aiMsg.textContent=responses[Math.floor(Math.random()*responses.length)];
+    container.appendChild(aiMsg);
+    container.scrollTop=container.scrollHeight;
+  },1000);
+}
+</script>
+</body>
+</html>

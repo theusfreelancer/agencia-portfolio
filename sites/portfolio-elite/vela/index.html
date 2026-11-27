@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELA — Moda & Acessórios Premium</title>
+<meta name="description" content="VELA — Moda contemporânea e acessórios de luxo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf8f5;--black:#0d0d0d;--gold:#b8965a;--rose:#d4a5a5;--gray:#8a8a8a;--font-serif:'Playfair Display',Georgia,serif;--font-sans:'Montserrat',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--black);font-family:var(--font-sans);font-weight:300;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--ivory);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,248,245,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,150,90,.15);}
+.nav-logo{font-family:var(--font-serif);font-size:1.6rem;font-weight:500;letter-spacing:.15em;color:var(--black);text-decoration:none;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--black);text-decoration:none;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-icons{display:flex;gap:1.5rem;align-items:center;}
+.nav-icon{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--black);transition:color .3s;position:relative;}
+.nav-icon:hover{color:var(--gold);}
+.cart-count{position:absolute;top:-8px;right:-8px;width:16px;height:16px;background:var(--gold);color:#fff;font-size:.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* Hero */
+.hero{height:100vh;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;background:var(--ivory);}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;}
+.hero-title{font-family:var(--font-serif);font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:1.1;margin-bottom:1.5rem;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:.95rem;line-height:1.8;color:var(--gray);max-width:400px;margin-bottom:3rem;}
+.hero-cta{display:inline-flex;align-items:center;gap:1rem;padding:1rem 2.5rem;background:var(--black);color:var(--ivory);text-decoration:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;transition:all .4s;}
+.hero-cta:hover{background:var(--gold);}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ivory) 0%,transparent 30%);}
+
+/* Marquee */
+.marquee{padding:1.5rem 0;background:var(--black);color:var(--ivory);overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;animation:marquee 25s linear infinite;}
+.marquee-track span{font-family:var(--font-serif);font-style:italic;font-size:1.1rem;margin:0 3rem;letter-spacing:.1em;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* Products */
+.products{padding:6rem 3rem;}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:2rem;}
+.products-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:400;}
+.products-filters{display:flex;gap:.5rem;flex-wrap:wrap;}
+.pf-btn{padding:.6rem 1.5rem;background:transparent;border:1px solid rgba(13,13,13,.15);color:var(--black);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:var(--font-sans);}
+.pf-btn:hover,.pf-btn.active{background:var(--black);color:var(--ivory);border-color:var(--black);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:3rem;}
+.product-card{cursor:pointer;transition:transform .4s;}
+.product-card:hover{transform:translateY(-8px);}
+.product-image{aspect-ratio:3/4;overflow:hidden;position:relative;background:#f0ece6;}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
+.product-card:hover .product-image img{transform:scale(1.05);}
+.product-badge{position:absolute;top:1rem;left:1rem;padding:.3rem .8rem;background:var(--black);color:var(--ivory);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;}
+.product-quick{position:absolute;bottom:0;left:0;right:0;padding:1rem;background:rgba(250,248,245,.95);transform:translateY(100%);transition:transform .4s;display:flex;gap:.5rem;}
+.product-card:hover .product-quick{transform:translateY(0);}
+.product-quick button{flex:1;padding:.7rem;background:var(--black);color:var(--ivory);border:none;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .3s;font-family:var(--font-sans);}
+.product-quick button:hover{background:var(--gold);}
+.product-info{padding:1.5rem 0;}
+.product-category{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.product-name{font-family:var(--font-serif);font-size:1.3rem;font-weight:400;margin-bottom:.5rem;}
+.product-price{font-size:1rem;font-weight:500;}
+.product-price .old{color:var(--gray);text-decoration:line-through;margin-right:.5rem;font-weight:300;}
+
+/* Product Modal */
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(13,13,13,.6);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:2rem;}
+.modal.active{display:flex;}
+.modal-content{background:var(--ivory);max-width:1000px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border:none;background:var(--black);color:var(--ivory);font-size:1.2rem;cursor:pointer;z-index:10;}
+.modal-image{aspect-ratio:3/4;overflow:hidden;}
+.modal-image img{width:100%;height:100%;object-fit:cover;}
+.modal-details{padding:3rem;display:flex;flex-direction:column;}
+.modal-category{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.modal-title{font-family:var(--font-serif);font-size:2.2rem;font-weight:400;margin-bottom:1rem;}
+.modal-price{font-size:1.5rem;font-weight:500;margin-bottom:1.5rem;}
+.modal-desc{color:var(--gray);line-height:1.8;margin-bottom:2rem;font-size:.9rem;}
+.modal-variants{margin-bottom:2rem;}
+.modal-variants label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;display:block;}
+.variant-options{display:flex;gap:.5rem;flex-wrap:wrap;}
+.variant-btn{padding:.6rem 1.2rem;border:1px solid rgba(13,13,13,.2);background:transparent;cursor:pointer;font-size:.8rem;transition:all .3s;font-family:var(--font-sans);}
+.variant-btn:hover,.variant-btn.active{background:var(--black);color:var(--ivory);border-color:var(--black);}
+.modal-qty{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;}
+.qty-btn{width:40px;height:40px;border:1px solid rgba(13,13,13,.2);background:transparent;cursor:pointer;font-size:1.2rem;transition:all .3s;}
+.qty-btn:hover{background:var(--black);color:var(--ivory);}
+.qty-value{font-size:1.2rem;min-width:30px;text-align:center;}
+.modal-add{width:100%;padding:1.2rem;background:var(--black);color:var(--ivory);border:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:var(--font-sans);}
+.modal-add:hover{background:var(--gold);}
+
+/* Cart Sidebar */
+.cart-sidebar{position:fixed;top:0;right:-400px;width:400px;height:100vh;background:var(--ivory);z-index:3000;transition:right .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,.1);display:flex;flex-direction:column;}
+.cart-sidebar.active{right:0;}
+.cart-header{padding:2rem;border-bottom:1px solid rgba(13,13,13,.1);display:flex;justify-content:space-between;align-items:center;}
+.cart-title{font-family:var(--font-serif);font-size:1.5rem;}
+.cart-close{background:none;border:none;font-size:1.5rem;cursor:pointer;}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem;}
+.cart-item{display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(13,13,13,.08);}
+.cart-item-img{width:80px;height:100px;object-fit:cover;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:var(--font-serif);font-size:1rem;margin-bottom:.3rem;}
+.cart-item-variant{font-size:.75rem;color:var(--gray);margin-bottom:.3rem;}
+.cart-item-price{font-size:.9rem;font-weight:500;}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:var(--gray);font-size:.8rem;margin-top:.5rem;}
+.cart-footer{padding:2rem;border-top:1px solid rgba(13,13,13,.1);}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:1.5rem;font-size:1.1rem;font-weight:500;}
+.cart-checkout{width:100%;padding:1.2rem;background:var(--black);color:var(--ivory);border:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:var(--font-sans);}
+.cart-checkout:hover{background:var(--gold);}
+.cart-empty{text-align:center;padding:3rem;color:var(--gray);}
+
+/* Checkout Modal */
+.checkout-modal{position:fixed;inset:0;z-index:4000;background:rgba(13,13,13,.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:2rem;}
+.checkout-modal.active{display:flex;}
+.checkout-content{background:var(--ivory);max-width:500px;width:100%;padding:3rem;position:relative;}
+.checkout-title{font-family:var(--font-serif);font-size:2rem;margin-bottom:2rem;}
+.checkout-form input{width:100%;padding:1rem;border:1px solid rgba(13,13,13,.15);margin-bottom:1rem;font-family:var(--font-sans);font-size:.9rem;}
+.checkout-form input:focus{outline:none;border-color:var(--gold);}
+.checkout-form button{width:100%;padding:1.2rem;background:var(--black);color:var(--ivory);border:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans);}
+.checkout-form button:hover{background:var(--gold);}
+.checkout-note{text-align:center;margin-top:1.5rem;font-size:.75rem;color:var(--gray);}
+
+/* About */
+.about{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto;}
+.about-image{position:relative;}
+.about-image img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.about-text h2{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;margin-bottom:2rem;}
+.about-text p{color:var(--gray);line-height:1.9;margin-bottom:1.5rem;font-size:.95rem;}
+
+/* Newsletter */
+.newsletter{padding:6rem 3rem;background:var(--black);color:var(--ivory);text-align:center;}
+.newsletter h2{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;margin-bottom:1rem;}
+.newsletter p{color:rgba(250,248,245,.6);margin-bottom:2.5rem;}
+.newsletter-form{display:flex;gap:1rem;justify-content:center;max-width:500px;margin:0 auto;flex-wrap:wrap;}
+.newsletter-form input{flex:1;padding:1rem;border:1px solid rgba(250,248,245,.2);background:transparent;color:var(--ivory);font-family:var(--font-sans);font-size:.9rem;min-width:250px;}
+.newsletter-form input:focus{outline:none;border-color:var(--gold);}
+.newsletter-form button{padding:1rem 2rem;background:var(--gold);color:var(--black);border:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans);}
+.newsletter-form button:hover{background:var(--ivory);}
+
+/* Footer */
+.footer{padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(13,13,13,.1);}
+.footer-logo{font-family:var(--font-serif);font-size:1.3rem;}
+.footer-text{font-size:.75rem;color:var(--gray);}
+
+@media(max-width:768px){
+.hero{grid-template-columns:1fr;height:auto;}
+.hero-right{height:50vh;}
+.nav-links{display:none;}
+.products-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.modal-content{grid-template-columns:1fr;}
+.about{grid-template-columns:1fr;gap:3rem;}
+.cart-sidebar{width:100%;right:-100%;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-logo">VELA</a>
+  <ul class="nav-links">
+    <li><a href="#products">Coleção</a></li>
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button class="nav-icon" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Coleção Outono/Inverno 2026</p>
+    <h1 class="hero-title">Elegância<br><em>sem esforço</em></h1>
+    <p class="hero-desc">Peças atemporais desenhadas para a mulher contemporânea. Materiais nobres, silhuetas refinadas e detalhes que contam histórias.</p>
+    <a href="#products" class="hero-cta">Explorar Coleção →</a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80" alt="VELA Collection">
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Nova Coleção Disponível</span><span>Frete Grátis acima de R$ 500</span><span>Parcelamento em até 10x</span><span>Troca Grátis em 30 dias</span><span>Nova Coleção Disponível</span><span>Frete Grátis acima de R$ 500</span><span>Parcelamento em até 10x</span><span>Troca Grátis em 30 dias</span>
+  </div>
+</div>
+
+<section class="products" id="products">
+  <div class="products-header">
+    <h2 class="products-title">Coleção <em style="font-style:italic;color:var(--gold)">Completa</em></h2>
+    <div class="products-filters">
+      <button class="pf-btn active" data-cat="all">Todos</button>
+      <button class="pf-btn" data-cat="vestidos">Vestidos</button>
+      <button class="pf-btn" data-cat="bolsas">Bolsas</button>
+      <button class="pf-btn" data-cat="acessorios">Acessórios</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="about" id="about">
+  <div class="about-image"><img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&q=80" alt="VELA Atelier"></div>
+  <div class="about-text">
+    <h2>A arte do <em style="font-style:italic;color:var(--gold)">detalhe</em></h2>
+    <p>A VELA nasceu da paixão por peças que transcendem tendências. Cada item é cuidadosamente selecionado e, quando necessário, produzido em pequenas quantidades para garantir exclusividade.</p>
+    <p>Nossos materiais são sourcing de fornecedores certificados, com foco em sustentabilidade e durabilidade. Porque a verdadeira elegância é eterna.</p>
+  </div>
+</div>
+
+<section class="newsletter" id="newsletter">
+  <h2>Receba novidades <em style="font-style:italic;color:var(--gold)">exclusivas</em></h2>
+  <p>Seja a primeira a saber sobre novas coleções e ofertas especiais.</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault();alert('Inscrição realizada!');">
+    <input type="email" placeholder="Seu e-mail" required>
+    <button type="submit">Inscrever</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">VELA</div>
+  <div class="footer-text">© 2026 VELA. Todos os direitos reservados.</div>
+  <div class="footer-text">Desenvolvido pela Agência NEXUS</div>
+</footer>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeProductModal()">×</button>
+    <div class="modal-image"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-details">
+      <div class="modal-category" id="modalCat"></div>
+      <h2 class="modal-title" id="modalName"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-variants">
+        <label>Tamanho</label>
+        <div class="variant-options" id="modalSizes"></div>
+      </div>
+      <div class="modal-variants">
+        <label>Cor</label>
+        <div class="variant-options" id="modalColors"></div>
+      </div>
+      <div class="modal-qty">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-value" id="modalQty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="modal-add" onclick="addToCart()">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">Carrinho</h2>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="cart-checkout" onclick="openCheckout()">Finalizar Compra</button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-content">
+    <button class="modal-close" onclick="closeCheckout()" style="top:1rem;right:1rem;">×</button>
+    <h2 class="checkout-title">Checkout Demonstrativo</h2>
+    <form class="checkout-form" onsubmit="event.preventDefault();alert('Pedido realizado com sucesso! (Demonstração)');closeCheckout();cart=[];updateCart();">
+      <input type="text" placeholder="Nome completo" required>
+      <input type="email" placeholder="E-mail" required>
+      <input type="text" placeholder="Endereço de entrega" required>
+      <input type="text" placeholder="Número do cartão (demo)" required>
+      <button type="submit">Finalizar Pedido</button>
+    </form>
+    <p class="checkout-note">⚠️ Checkout demonstrativo — nenhuma cobrança real será feita.</p>
+  </div>
+</div>
+
+<script>
+const products=[
+{id:1,name:'Vestido Seda Midi',cat:'vestidos',price:890,oldPrice:1200,img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80',desc:'Vestido midi em seda pura com caimento fluido. Decote V profundo e fenda lateral. Perfeito para ocasiões especiais.',sizes:['PP','P','M','G'],colors:['Preto','Champagne','Vinho']},
+{id:2,name:'Bolsa Estruturada Couro',cat:'bolsas',price:1250,img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80',desc:'Bolsa estruturada em couro italiano. Ferragens douradas, alça removível e interior forrado em suede.',sizes:['Único'],colors:['Preto','Caramelo','Branco']},
+{id:3,name:'Colar Corrente Ouro',cat:'acessorios',price:450,img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80',desc:'Colar em ouro 18k com corrente veneziana. Fecho lagosta e extensor de 5cm. Design minimalista e atemporal.',sizes:['40cm','45cm','50cm'],colors:['Ouro','Ouro Rosa']},
+{id:4,name:'Blazer Alfaiataria',cat:'vestidos',price:1680,img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80',desc:'Blazer de alfaiataria em lã italiana. Corte slim, botões forrados e forro em seda. Peça versátil para qualquer ocasião.',sizes:['36','38','40','42','44'],colors:['Preto','Bege','Azul Marinho']},
+{id:5,name:'Clutch Minimalista',cat:'bolsas',price:680,img:'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&q=80',desc:'Clutch em couro com fecho magnético. Interior com compartimento para cartões. Design clean e sofisticado.',sizes:['Único'],colors:['Preto','Dourado','Prata']},
+{id:6,name:'Brincos Argola',cat:'acessorios',price:320,img:'https://images.unsplash.com/photo-1635767798638-3e25273a8236?w=600&q=80',desc:'Argolas em ouro 18k com acabamento polido. Diâmetro 3cm. Leves e confortáveis para uso diário.',sizes:['Único'],colors:['Ouro','Prata']},
+{id:7,name:'Vestido Longo Cetim',cat:'vestidos',price:1450,oldPrice:1800,img:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80',desc:'Vestido longo em cetim com decote assimétrico. Fenda lateral e cintura marcada. Elegância para noite.',sizes:['PP','P','M','G'],colors:['Preto','Verde Esmeralda','Azul Royal']},
+{id:8,name:'Bolsa Tote Premium',cat:'bolsas',price:980,img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80',desc:'Tote bag em couro grain. Compartimento para laptop, bolsos internos e alças reforçadas. Funcional e elegante.',sizes:['Único'],colors:['Preto','Tan','Branco']},
+];
+
+let currentProduct=null,qty=1,cart=[];
+const grid=document.getElementById('productsGrid');
+function renderProducts(filter='all'){
+  grid.innerHTML='';
+  const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+  filtered.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='product-card';
+    card.innerHTML=`
+      <div class="product-image">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.oldPrice?'<div class="product-badge">Sale</div>':''}
+        <div class="product-quick"><button onclick="event.stopPropagation();quickAdd(${p.id})">Adicionar</button><button onclick="event.stopPropagation();openProduct(${p.id})">Ver Detalhes</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.cat}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="product-price">${p.oldPrice?`<span class="old">R$ ${p.oldPrice.toLocaleString('pt-BR')}</span>`:''}R$ ${p.price.toLocaleString('pt-BR')}</div>
+      </div>`;
+    card.addEventListener('click',()=>openProduct(p.id));
+    grid.appendChild(card);
+  });
+}
+renderProducts();
+
+document.querySelectorAll('.pf-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.cat);
+  });
+});
+
+function openProduct(id){
+  const p=products.find(x=>x.id===id);
+  currentProduct=p;qty=1;
+  document.getElementById('modalImg').src=p.img;
+  document.getElementById('modalCat').textContent=p.cat;
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalPrice').textContent='R$ '+p.price.toLocaleString('pt-BR');
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('modalQty').textContent=1;
+  document.getElementById('modalSizes').innerHTML=p.sizes.map((s,i)=>`<button class="variant-btn${i===0?' active':''}" onclick="selectVariant(this,'size')">${s}</button>`).join('');
+  document.getElementById('modalColors').innerHTML=p.colors.map((c,i)=>`<button class="variant-btn${i===0?' active':''}" onclick="selectVariant(this,'color')">${c}</button>`).join('');
+  document.getElementById('productModal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeProductModal(){document.getElementById('productModal').classList.remove('active');document.body.style.overflow='';}
+function selectVariant(btn,type){btn.parentElement.querySelectorAll('.variant-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function changeQty(d){qty=Math.max(1,qty+d);document.getElementById('modalQty').textContent=qty;}
+function addToCart(){
+  const size=document.querySelector('#modalSizes .variant-btn.active').textContent;
+  const color=document.querySelector('#modalColors .variant-btn.active').textContent;
+  cart.push({name:currentProduct.name,price:currentProduct.price,img:currentProduct.img,size,color,qty});
+  updateCart();closeProductModal();toggleCart();
+}
+function quickAdd(id){const p=products.find(x=>x.id===id);cart.push({name:p.name,price:p.price,img:p.img,size:p.sizes[0],color:p.colors[0],qty:1});updateCart();}
+function updateCart(){
+  const container=document.getElementById('cartItems');
+  const count=document.getElementById('cartCount');
+  const total=document.getElementById('cartTotal');
+  count.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  if(cart.length===0){container.innerHTML='<div class="cart-empty">Seu carrinho está vazio</div>';total.textContent='R$ 0,00';return;}
+  container.innerHTML=cart.map((item,i)=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-variant">${item.size} / ${item.color} × ${item.qty}</div>
+        <div class="cart-item-price">R$ ${(item.price*item.qty).toLocaleString('pt-BR')}</div>
+        <button class="cart-item-remove" onclick="removeItem(${i})">Remover</button>
+      </div>
+    </div>`).join('');
+  total.textContent='R$ '+cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString('pt-BR',{minimumFractionDigits:2});
+}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function toggleCart(){document.getElementById('cartSidebar').classList.toggle('active');}
+function openCheckout(){if(cart.length===0){alert('Carrinho vazio!');return;}document.getElementById('checkoutModal').classList.add('active');}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('active');}
+</script>
+</body>
+</html>
