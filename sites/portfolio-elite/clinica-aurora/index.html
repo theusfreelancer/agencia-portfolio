@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Aurora — Odontologia Integrada | Sorrisos que transformam vidas</title>
+<meta name="description" content="Clínica Aurora Odontologia Integrada. Especialidades odontológicas premium: implantes, ortodontia, clareamento, lentes dentais, endodontia e muito mais. Agende sua consulta.">
+<meta name="keywords" content="odontologia, clínica dental, implantes dentários, ortodontia, clareamento dental, lentes de contato dental">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep-blue:#1a365d;
+  --blue-mid:#2c5282;
+  --blue-light:#4a7ab5;
+  --champagne:#d4af37;
+  --champagne-light:#e8d5a3;
+  --white:#ffffff;
+  --gray-50:#f7fafc;
+  --gray-100:#edf2f7;
+  --gray-200:#e2e8f0;
+  --gray-600:#4a5568;
+  --gray-800:#1a202c;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 8px 30px rgba(0,0,0,.1);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.15);
+  --radius:16px;
+  --transition:all .4s cubic-bezier(.25,.46,.45,.94);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* Preloader */
+.preloader{position:fixed;inset:0;background:var(--white);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+.preloader.done{opacity:0;visibility:hidden}
+.preloader-inner{text-align:center}
+.preloader-logo{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--deep-blue);letter-spacing:4px;margin-bottom:20px}
+.preloader-bar{width:200px;height:2px;background:var(--gray-200);border-radius:2px;overflow:hidden}
+.preloader-fill{height:100%;background:linear-gradient(90deg,var(--deep-blue),var(--champagne));width:0;animation:fill 1.5s ease forwards}
+@keyframes fill{to{width:100%}}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:var(--transition);background:transparent}
+.navbar.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);box-shadow:var(--shadow-sm);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--deep-blue);letter-spacing:2px;font-weight:700}
+.logo span{color:var(--champagne)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--gray-800);position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--champagne);transition:width .3s}
+.nav-links a:hover{color:var(--deep-blue)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--deep-blue);color:var(--white);padding:12px 28px;border-radius:50px;font-size:.9rem;font-weight:500;transition:var(--transition);border:2px solid var(--deep-blue)}
+.nav-cta:hover{background:transparent;color:var(--deep-blue)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:28px;height:2px;background:var(--deep-blue);transition:var(--transition)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--deep-blue)}
+
+/* Hero */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,54,93,.85) 0%,rgba(26,54,93,.4) 50%,rgba(212,175,55,.15) 100%)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:0 24px}
+.hero-badge{display:inline-block;padding:8px 20px;border:1px solid rgba(255,255,255,.3);border-radius:50px;color:var(--white);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;backdrop-filter:blur(10px);background:rgba(255,255,255,.1)}
+.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);margin-bottom:20px}
+.hero h1 span{color:var(--champagne)}
+.hero p{font-size:1.15rem;color:rgba(255,255,255,.85);margin-bottom:40px;max-width:560px;line-height:1.7}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--champagne);color:var(--deep-blue);padding:16px 36px;border-radius:50px;font-weight:600;font-size:1rem;transition:var(--transition);border:2px solid var(--champagne);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:transparent;color:var(--champagne);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);padding:16px 36px;border-radius:50px;font-weight:500;font-size:1rem;transition:var(--transition);border:2px solid rgba(255,255,255,.4)}
+.btn-secondary:hover{border-color:var(--white);background:rgba(255,255,255,.1)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;color:var(--white);text-align:center;font-size:.8rem;letter-spacing:2px;opacity:.7}
+.hero-scroll .line{width:1px;height:40px;background:rgba(255,255,255,.5);margin:8px auto 0;animation:scrollLine 2s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Stats */
+.stats{padding:80px 0;background:var(--gray-50)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.stat-item{text-align:center}
+.stat-number{font-family:'Playfair Display',serif;font-size:3rem;color:var(--deep-blue);font-weight:700}
+.stat-label{font-size:.9rem;color:var(--gray-600);margin-top:8px}
+
+/* Section common */
+.section{padding:100px 0}
+.section-header{text-align:center;max-width:700px;margin:0 auto 60px}
+.section-tag{display:inline-block;padding:6px 16px;background:rgba(212,175,55,.1);color:var(--champagne);border-radius:50px;font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(2rem,3.5vw,3rem);color:var(--deep-blue);margin-bottom:16px}
+.section-desc{font-size:1.05rem;color:var(--gray-600);line-height:1.7}
+
+/* About */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-image{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-image img{width:100%;height:500px;object-fit:cover}
+.about-image::after{content:'';position:absolute;inset:0;border:2px solid var(--champagne);border-radius:var(--radius);transform:translate(16px,16px);z-index:-1}
+.about-content h2{font-size:2.5rem;color:var(--deep-blue);margin-bottom:24px}
+.about-content p{color:var(--gray-600);margin-bottom:20px;line-height:1.8}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.about-feature{display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-50);border-radius:12px}
+.about-feature .icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--deep-blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.1rem}
+
+/* Specialties */
+.specialties{background:var(--gray-50)}
+.specialty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.specialty-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:pointer}
+.specialty-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.specialty-card .card-img{height:220px;overflow:hidden;position:relative}
+.specialty-card .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.specialty-card:hover .card-img img{transform:scale(1.08)}
+.specialty-card .card-body{padding:28px}
+.specialty-card h3{font-size:1.4rem;color:var(--deep-blue);margin-bottom:12px}
+.specialty-card p{color:var(--gray-600);font-size:.95rem;margin-bottom:20px;line-height:1.6}
+.specialty-card .card-link{color:var(--champagne);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
+.specialty-card .card-link::after{content:'→';transition:transform .3s}
+.specialty-card:hover .card-link::after{transform:translateX(4px)}
+
+/* Specialty Detail Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:24px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .4s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:var(--gray-100);border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);z-index:10}
+.modal-close:hover{background:var(--deep-blue);color:var(--white)}
+.modal-content{padding:48px}
+.modal-hero{height:300px;border-radius:16px;overflow:hidden;margin-bottom:32px}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-content h2{font-size:2.2rem;color:var(--deep-blue);margin-bottom:16px}
+.modal-content h3{font-size:1.3rem;color:var(--deep-blue);margin:24px 0 12px}
+.modal-content p{color:var(--gray-600);line-height:1.8;margin-bottom:16px}
+.modal-benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.modal-benefit{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--gray-50);border-radius:10px;font-size:.9rem}
+.modal-benefit .check{color:var(--champagne);font-weight:700}
+
+/* Team */
+.team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.team-card{text-align:center}
+.team-photo{width:220px;height:220px;border-radius:50%;margin:0 auto 24px;overflow:hidden;border:4px solid var(--champagne-light);position:relative;transition:var(--transition)}
+.team-card:hover .team-photo{border-color:var(--champagne);transform:scale(1.05)}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-card h3{font-size:1.3rem;color:var(--deep-blue);margin-bottom:4px}
+.team-card .role{color:var(--champagne);font-size:.9rem;font-weight:500;margin-bottom:12px}
+.team-card p{color:var(--gray-600);font-size:.85rem;line-height:1.6}
+
+/* Gallery */
+.gallery{background:var(--gray-50)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:4/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,54,93,.6),transparent);opacity:0;transition:opacity .3s}
+.gallery-item:hover::after{opacity:1}
+
+/* Differentials */
+.diff{background:var(--white)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.diff-card{text-align:center;padding:40px 24px;border-radius:var(--radius);background:var(--gray-50);transition:var(--transition)}
+.diff-card:hover{background:var(--white);box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.diff-icon{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--deep-blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;margin:0 auto 24px;color:var(--white);font-size:1.8rem}
+.diff-card h3{font-size:1.2rem;color:var(--deep-blue);margin-bottom:12px}
+.diff-card p{color:var(--gray-600);font-size:.9rem;line-height:1.6}
+
+/* Testimonials */
+.testimonials{background:var(--gray-50)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.testimonial-card{background:var(--white);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow-sm);position:relative}
+.testimonial-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:5rem;color:var(--champagne-light);position:absolute;top:10px;left:24px;line-height:1}
+.testimonial-card p{color:var(--gray-600);font-style:italic;margin-bottom:24px;position:relative;z-index:1;line-height:1.7}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:48px;height:48px;border-radius:50%;background:var(--gray-200);overflow:hidden}
+.testimonial-avatar img{width:100%;height:100%;object-fit:cover}
+.testimonial-name{font-weight:600;color:var(--deep-blue);font-size:.95rem}
+.testimonial-role{font-size:.8rem;color:var(--gray-600)}
+.testimonial-demo{display:inline-block;margin-top:12px;padding:4px 12px;background:rgba(212,175,55,.1);color:var(--champagne);font-size:.75rem;border-radius:50px;font-weight:600}
+
+/* FAQ */
+.faq{background:var(--white)}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--gray-200);padding:0}
+.faq-question{width:100%;background:none;border:none;padding:24px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:500;color:var(--deep-blue);text-align:left}
+.faq-icon{font-size:1.5rem;color:var(--champagne);transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:24px}
+.faq-answer p{color:var(--gray-600);line-height:1.7}
+
+/* Appointment */
+.appointment{background:linear-gradient(135deg,var(--deep-blue) 0%,var(--blue-mid) 100%);position:relative;overflow:hidden}
+.appointment::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=60') center/cover;opacity:.1}
+.appointment .section-title{color:var(--white)}
+.appointment .section-desc{color:rgba(255,255,255,.8)}
+.appointment .section-tag{background:rgba(255,255,255,.15);color:var(--champagne-light)}
+.form-container{max-width:700px;margin:0 auto;background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:48px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:20px}
+.form-group.full{grid-column:1/-1}
+.form-group label{display:block;color:var(--white);font-size:.85rem;font-weight:500;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.1);color:var(--white);font-family:'Inter',sans-serif;font-size:.95rem;transition:var(--transition)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.5)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--champagne);background:rgba(255,255,255,.15)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;padding:16px;background:var(--champagne);color:var(--deep-blue);border:none;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);margin-top:8px}
+.form-submit:hover{background:var(--champagne-light);transform:translateY(-2px)}
+
+/* Location */
+.location{background:var(--gray-50)}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.location-info h3{font-size:1.5rem;color:var(--deep-blue);margin-bottom:16px}
+.location-info p{color:var(--gray-600);margin-bottom:12px;line-height:1.7}
+.location-detail{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-200)}
+.location-detail .icon{color:var(--champagne);font-size:1.2rem}
+.location-map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);height:350px;background:var(--gray-200);display:flex;align-items:center;justify-content:center;color:var(--gray-600)}
+.location-demo-note{display:inline-block;margin-top:16px;padding:8px 16px;background:rgba(212,175,55,.1);color:var(--champagne);font-size:.8rem;border-radius:50px;font-weight:600}
+
+/* Footer */
+.footer{background:var(--deep-blue);color:var(--white);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo{color:var(--white);margin-bottom:16px;display:block}
+.footer-brand p{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.7}
+.footer-col h4{font-size:1rem;margin-bottom:20px;color:var(--champagne)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{color:rgba(255,255,255,.7);font-size:.9rem;transition:color .3s}
+.footer-col a:hover{color:var(--champagne)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{color:rgba(255,255,255,.5);font-size:.85rem}
+.footer-demo{background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.3);padding:8px 16px;border-radius:50px;font-size:.8rem;color:var(--champagne-light)}
+
+/* WhatsApp Float */
+.whatsapp-float{position:fixed;bottom:30px;right:30px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;transition:transform .3s;cursor:pointer}
+.whatsapp-float:hover{transform:scale(1.1)}
+.whatsapp-float svg{width:32px;height:32px;fill:var(--white)}
+
+/* Scroll animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:1024px){
+  .specialty-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .diff-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonial-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .about-image img{height:350px}
+  .specialty-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .diff-grid{grid-template-columns:1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .location-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .modal-benefits{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  .section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo">AURORA</div>
+    <div class="preloader-bar"><div class="preloader-fill"></div></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">AURORA <span>Odontologia</span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#agendamento" class="nav-cta">Agendar Consulta</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#especialidades" onclick="closeMobile()">Especialidades</a>
+  <a href="#equipe" onclick="closeMobile()">Equipe</a>
+  <a href="#galeria" onclick="closeMobile()">Galeria</a>
+  <a href="#depoimentos" onclick="closeMobile()">Depoimentos</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#agendamento" onclick="closeMobile()">Agendar</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80" alt="Clínica Aurora" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge">Odontologia Integrada Premium</span>
+      <h1>Sorrisos que <span>transformam</span> vidas</h1>
+      <p>Na Clínica Aurora, unimos tecnologia de ponta, expertise clínica e atendimento humanizado para oferecer a você a experiência odontológica mais completa e confortável.</p>
+      <div class="hero-buttons">
+        <a href="#agendamento" class="btn-primary">Agendar Consulta</a>
+        <a href="#especialidades" class="btn-secondary">Conhecer Especialidades</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal"><div class="stat-number" data-target="15">0</div><div class="stat-label">Anos de experiência</div></div>
+      <div class="stat-item reveal"><div class="stat-number" data-target="8000">0</div><div class="stat-label">Pacientes atendidos</div></div>
+      <div class="stat-item reveal"><div class="stat-number" data-target="7">0</div><div class="stat-label">Especialidades</div></div>
+      <div class="stat-item reveal"><div class="stat-number" data-target="98">0</div><div class="stat-label">% de satisfação</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section about" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80" alt="Ambiente da clínica" loading="lazy">
+      </div>
+      <div class="about-content reveal">
+        <span class="section-tag">Sobre a Clínica</span>
+        <h2>Excelência em cada detalhe do seu sorriso</h2>
+        <p>A Clínica Aurora nasceu da visão de criar um espaço onde a odontologia de alto nível encontra o acolhimento e o conforto. Com ambientes projetados para transmitir tranquilidade, nossa clínica oferece uma experiência completa de cuidado bucal.</p>
+        <p>Investimos continuamente em tecnologia de última geração e formação profissional, garantindo diagnósticos precisos e tratamentos eficientes com o mínimo de desconforto.</p>
+        <div class="about-features">
+          <div class="about-feature"><div class="icon">✦</div><span>Tecnologia 3D</span></div>
+          <div class="about-feature"><div class="icon">✦</div><span>Atendimento humanizado</span></div>
+          <div class="about-feature"><div class="icon">✦</div><span>Ambiente premium</span></div>
+          <div class="about-feature"><div class="icon">✦</div><span>Equipe especializada</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specialties -->
+<section class="section specialties" id="especialidades">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Especialidades</span>
+      <h2 class="section-title">Tratamentos completos para seu sorriso</h2>
+      <p class="section-desc">Oferecemos uma gama completa de especialidades odontológicas, da prevenção à reabilitação, com foco em resultados naturais e duradouros.</p>
+    </div>
+    <div class="specialty-grid">
+      <div class="specialty-card reveal" onclick="openModal('implantes')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Implantes Dentários" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Implantes Dentários</h3>
+          <p>Reabilitação oral com implantes de titânio, devolvendo função e estética de forma definitiva e natural.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('ortodontia')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Ortodontia" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Ortodontia</h3>
+          <p>Alinhamento dental com aparelhos convencionais e alinhadores transparentes para um sorriso perfeito.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('clareamento')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Clareamento" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Clareamento Dental</h3>
+          <p>Técnicas seguras e eficazes para um sorriso mais branco e radiante, no consultório ou em casa.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('lentes')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Lentes Dentais" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Lentes de Contato Dental</h3>
+          <p>Facetas ultrfinas de porcelana para transformação estética completa com mínima intervenção.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('endodontia')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Endodontia" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Endodontia</h3>
+          <p>Tratamento de canal com microscopia e tecnologia rotatória, preservando seus dentes naturais.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('odontopediatria')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Odontopediatria" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Odontopediatria</h3>
+          <p>Cuidado especializado para crianças, com ambiente lúdico e abordagem preventiva.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+      <div class="specialty-card reveal" onclick="openModal('harmonizacao')">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Harmonização Orofacial" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Harmonização Orofacial</h3>
+          <p>Procedimentos estéticos faciais integrados à odontologia para equilíbrio e harmonia do sorriso.</p>
+          <span class="card-link">Saiba mais</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Team -->
+<section class="section team" id="equipe">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nossa Equipe</span>
+      <h2 class="section-title">Profissionais dedicados ao seu sorriso</h2>
+      <p class="section-desc">Uma equipe multidisciplinar de especialistas comprometidos com a excelência clínica e o atendimento humanizado.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dra. Carolina Mendes" loading="lazy"></div>
+        <h3>Dra. Carolina Mendes</h3>
+        <div class="role">Implantodontia e Cirurgia Oral</div>
+        <p>Especialista em reabilitação oral com mais de 12 anos de experiência em implantes dentários.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Dr. Rafael Souza" loading="lazy"></div>
+        <h3>Dr. Rafael Souza</h3>
+        <div class="role">Ortodontia e Ortopedia Facial</div>
+        <p>Referência em alinhadores transparentes e ortodontia estética para adultos e jovens.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=400&q=80" alt="Dra. Beatriz Lima" loading="lazy"></div>
+        <h3>Dra. Beatriz Lima</h3>
+        <div class="role">Estética Dental e Harmonização</div>
+        <p>Especialista em lentes de contato dental e harmonização orofacial com resultados naturais.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Lucas Ferreira" loading="lazy"></div>
+        <h3>Dr. Lucas Ferreira</h3>
+        <div class="role">Endodontia e Odontopediatria</div>
+        <p>Dedicado ao cuidado infantil e tratamentos de canal com tecnologia de microscopia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section gallery" id="galeria">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Ambientes</span>
+      <h2 class="section-title">Um espaço pensado para você</h2>
+      <p class="section-desc">Ambientes modernos, acolhedores e equipados com a mais avançada tecnologia odontológica.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80" alt="Recepção" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Consultório" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Equipamentos" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Sala de cirurgia" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Clareamento" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Endodontia" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Harmonização" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Sala de espera" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Differentials -->
+<section class="section diff">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Diferenciais</span>
+      <h2 class="section-title">Por que escolher a Clínica Aurora</h2>
+      <p class="section-desc">Combinamos expertise, tecnologia e cuidado para oferecer a melhor experiência odontológica.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card reveal">
+        <div class="diff-icon">🔬</div>
+        <h3>Tecnologia 3D</h3>
+        <p>Tomografia computadorizada e scanner intraoral para diagnósticos precisos e planejamento digital.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">🛡️</div>
+        <h3>Biossegurança</h3>
+        <p>Protocolos rigorosos de esterilização e ambiente controlado para sua total segurança.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">⏱️</div>
+        <h3>Pontualidade</h3>
+        <p>Respeitamos seu tempo com agendamentos organizados e atendimento sem atrasos.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">💬</div>
+        <h3>Atendimento Humanizado</h3>
+        <p>Equipe acolhedora que explica cada etapa do tratamento com clareza e empatia.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">💳</div>
+        <h3>Facilidade de Pagamento</h3>
+        <p>Planos flexíveis e parcelamento para tornar o tratamento acessível.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">📱</div>
+        <h3>Acompanhamento Digital</h3>
+        <p>Lembretes de consulta, orientações pós-procedimento e acompanhamento via WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Depoimentos</span>
+      <h2 class="section-title">O que nossos pacientes dizem</h2>
+      <p class="section-desc">Experiências reais de quem confiou seu sorriso à Clínica Aurora.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <p>Fiz implantes na Clínica Aurora e o resultado superou minhas expectativas. A equipe é extremamente profissional e atenciosa. Recomendo de olhos fechados!</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Paciente"></div>
+          <div><div class="testimonial-name">Mariana Oliveira</div><div class="testimonial-role">Paciente — Implantes</div></div>
+        </div>
+        <span class="testimonial-demo">Depoimento demonstrativo</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>O clareamento dental transformou meu sorriso. Processo rápido, sem desconforto e com resultado incrível. A clínica é linda e moderna!</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Paciente"></div>
+          <div><div class="testimonial-name">Carlos Eduardo</div><div class="testimonial-role">Paciente — Clareamento</div></div>
+        </div>
+        <span class="testimonial-demo">Depoimento demonstrativo</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>Meu filho adora ir ao dentista agora! A Dra. Lucas é incrível com crianças. Ambiente super acolhedor e equipe maravilhosa.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Paciente"></div>
+          <div><div class="testimonial-name">Fernanda Costa</div><div class="testimonial-role">Mãe de paciente</div></div>
+        </div>
+        <span class="testimonial-demo">Depoimento demonstrativo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Dúvidas Frequentes</span>
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <p class="section-desc">Tire suas dúvidas sobre nossos tratamentos e atendimento.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Quanto tempo dura um implante dentário?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>O processo completo de implante dentário geralmente leva de 3 a 6 meses, incluindo a osseointegração. Cada caso é avaliado individualmente durante a consulta inicial.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">O clareamento dental causa sensibilidade?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Pode ocorrer sensibilidade leve e temporária. Utilizamos técnicas e produtos que minimizam esse desconforto, e a sensibilidade desaparece em poucos dias.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">A partir de qual idade pode usar aparelho ortodôntico?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>A ortodontia pode ser iniciada a partir dos 7 anos, quando a dentição mista está presente. O tratamento em adultos também é muito comum e eficaz.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">As lentes de contato dental são permanentes?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>As lentes de porcelana são duráveis e podem durar de 10 a 20 anos com cuidados adequados. Elas são fixadas de forma permanente e requerem manutenção regular.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Como funciona a primeira consulta?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Na primeira consulta realizamos uma avaliação completa, incluindo exame clínico, radiografias e planejamento personalizado. Durante a visita, você conhecerá nossa estrutura e equipe.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Aceitam convênios odontológicos?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Trabalhamos com os principais convênios. Consulte nossa equipe para verificar a cobertura do seu plano e as condições de atendimento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">A harmonização orofacial é segura?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Sim, quando realizada por profissionais qualificados e seguindo protocolos clínicos rigorosos. Todos os procedimentos são planejados de forma individualizada e segura.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Appointment -->
+<section class="section appointment" id="agendamento">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Agendamento</span>
+      <h2 class="section-title">Agende sua consulta</h2>
+      <p class="section-desc">Preencha o formulário e nossa equipe entrará em contato para confirmar seu horário.</p>
+    </div>
+    <div class="form-container reveal">
+      <form id="appointmentForm" onsubmit="submitForm(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input type="text" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" placeholder="(00) 00000-0000" required>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Especialidade desejada</label>
+            <select required>
+              <option value="">Selecione</option>
+              <option>Implantes Dentários</option>
+              <option>Ortodontia</option>
+              <option>Clareamento Dental</option>
+              <option>Lentes de Contato Dental</option>
+              <option>Endodontia</option>
+              <option>Odontopediatria</option>
+              <option>Harmonização Orofacial</option>
+              <option>Avaliação Geral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Data preferencial</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Horário preferencial</label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Manhã (8h-12h)</option>
+              <option>Tarde (13h-17h)</option>
+              <option>Noite (17h-19h)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Mensagem (opcional)</label>
+            <textarea placeholder="Conte-nos um pouco sobre o que você busca..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Solicitar Agendamento</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="section location" id="localizacao">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info reveal">
+        <span class="section-tag">Localização</span>
+        <h3>Visite nossa clínica</h3>
+        <p>Estamos localizados em uma região de fácil acesso, com estacionamento próprio e ambiente acolhedor.</p>
+        <div class="location-detail"><span class="icon">📍</span><span>Av. Demonstração, 1000 — Centro (Endereço fictício para demonstração)</span></div>
+        <div class="location-detail"><span class="icon">📞</span><span>(00) 0000-0000 (Número demonstrativo)</span></div>
+        <div class="location-detail"><span class="icon">✉️</span><span>contato@clinicaaurora.com.br (E-mail demonstrativo)</span></div>
+        <div class="location-detail"><span class="icon">🕐</span><span>Seg-Sex: 8h às 19h | Sáb: 8h às 13h</span></div>
+        <span class="location-demo-note">⚠️ Endereço e contatos são demonstrativos</span>
+      </div>
+      <div class="location-map reveal">
+        <div style="text-align:center">
+          <div style="font-size:3rem;margin-bottom:12px">📍</div>
+          <p>Mapa demonstrativo</p>
+          <p style="font-size:.85rem;margin-top:8px">Localização fictícia para fins de demonstração</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">AURORA <span>Odontologia</span></a>
+        <p>Odontologia integrada de alto padrão. Tecnologia, cuidado e excelência em cada detalhe do seu sorriso.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Especialidades</h4>
+        <ul>
+          <li><a href="#especialidades">Implantes</a></li>
+          <li><a href="#especialidades">Ortodontia</a></li>
+          <li><a href="#especialidades">Clareamento</a></li>
+          <li><a href="#especialidades">Lentes Dentais</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#agendamento">Agendar Consulta</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Clínica Aurora — Odontologia Integrada. Todos os direitos reservados.</p>
+      <span class="footer-demo">⚠️ Projeto demonstrativo — Dados fictícios</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5500000000000?text=Olá! Gostaria de agendar uma consulta na Clínica Aurora." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Preloader
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('done'),1000)});
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',window.scrollY>80);
+});
+
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Counter animation
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;const target=parseInt(el.dataset.target);let current=0;
+      const step=Math.ceil(target/60);
+      const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=current.toLocaleString('pt-BR')+(target===98?'%':'')},25);
+      counterObserver.unobserve(el);
+    }
+  })
+},{threshold:.5});
+document.querySelectorAll('.stat-number').forEach(el=>counterObserver.observe(el));
+
+// FAQ
+function toggleFaq(btn){btn.parentElement.classList.toggle('open')}
+
+// Modal data
+const modalData={
+  implantes:{title:'Implantes Dentários',img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80',desc:'Os implantes dentários são a solução mais moderna e duradoura para substituição de dentes perdidos. Utilizamos implantes de titânio de última geração, com planejamento digital 3D para máxima precisão.',benefits:['Recuperação da função mastigatória','Estética natural e duradoura','Preservação do osso alveolar','Conforto superior a próteses removíveis','Taxa de sucesso superior a 95%','Procedimento minimamente invasivo'],extra:'O tratamento inclui avaliação clínica, tomografia 3D, planejamento digital e acompanhamento pós-operatório completo.'},
+  ortodontia:{title:'Ortodontia',img:'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80',desc:'A ortodontia corrige o posicionamento dos dentes e dos ossos maxilares, melhorando a função, a estética e a saúde bucal. Oferecemos aparelhos convencionais e alinhadores transparentes.',benefits:['Alinhadores transparentes invisíveis','Aparelhos metálicos e estéticos','Correção de mordida e apinhamento','Melhora da função mastigatória','Prevenção de problemas articulares','Resultados previsíveis com planejamento digital'],extra:'Cada caso é planejado digitalmente com simulação do resultado final antes do início do tratamento.'},
+  clareamento:{title:'Clareamento Dental',img:'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&q=80',desc:'O clareamento dental é um procedimento seguro e eficaz para remover manchas e devolver a brancura natural dos dentes. Utilizamos técnicas de consultório e caseiras supervisionadas.',benefits:['Resultados visíveis em uma sessão','Técnica segura e controlada','Clareamento de até 8 tons','Mínimo desconforto','Acompanhamento profissional','Manutenção com moldeiras personalizadas'],extra:'Avaliamos a saúde bucal antes do procedimento para garantir resultados seguros e duradouros.'},
+  lentes:{title:'Lentes de Contato Dental',img:'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80',desc:'As lentes de contato dental são facetas ultrfinas de porcelana que transformam o sorriso com mínima intervenção. Indicadas para correção de cor, forma e alinhamento.',benefits:['Mínimo desgaste dental','Resultado estético excepcional','Durabilidade de 10 a 20 anos','Correção de múltiplas imperfeições','Procedimento reversível em muitos casos','Planejamento com mock-up digital'],extra:'Realizamos um mock-up (simulação) para que você visualize o resultado antes do procedimento definitivo.'},
+  endodontia:{title:'Endodontia',img:'https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80',desc:'O tratamento endodôntico (canal) remove a polpa dental infectada, preservando o dente natural. Utilizamos microscopia e instrumentação rotatória para máxima precisão.',benefits:['Preservação do dente natural','Microscopia operatória','Instrumentação rotatória moderna','Anestesia eficaz e confortável','Taxa de sucesso superior a 90%','Recuperação rápida'],extra:'O dente tratado endodonticamente pode ser restaurado com coroa para máxima durabilidade.'},
+  odontopediatria:{title:'Odontopediatria',img:'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80',desc:'A odontopediatria é dedicada ao cuidado bucal infantil, com abordagem lúdica e preventiva. Criamos um ambiente acolhedor para que as crianças se sintam seguras.',benefits:['Ambiente lúdico e acolhedor','Abordagem preventiva','Educação em higiene bucal','Tratamento sem trauma','Acompanhamento do desenvolvimento','Orientação aos pais'],extra:'A primeira consulta deve ocorrer até os 12 meses de idade para prevenção e orientação.'},
+  harmonizacao:{title:'Harmonização Orofacial',img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80',desc:'A harmonização orofacial integra procedimentos estéticos faciais à odontologia, promovendo equilíbrio e harmonia entre sorriso e face. Realizada de forma segura e individualizada.',benefits:['Equilíbrio facial e dental','Procedimentos minimamente invasivos','Resultados naturais','Planejamento facial digital','Integração com tratamentos odontológicos','Acompanhamento contínuo'],extra:'Todos os procedimentos são realizados respeitando as normas profissionais e de segurança vigentes.'}
+};
+
+function openModal(key){
+  const d=modalData[key];
+  if(!d)return;
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-hero"><img src="${d.img}" alt="${d.title}"></div>
+    <h2>${d.title}</h2>
+    <p>${d.desc}</p>
+    <h3>Benefícios</h3>
+    <div class="modal-benefits">${d.benefits.map(b=>`<div class="modal-benefit"><span class="check">✓</span>${b}</div>`).join('')}</div>
+    <p style="margin-top:16px;font-style:italic;color:var(--gray-600)">${d.extra}</p>
+    <a href="#agendamento" onclick="closeModalBtn()" class="btn-primary" style="margin-top:24px;display:inline-flex">Agendar Consulta</a>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){if(e.target.id==='modalOverlay')closeModalBtn()}
+function closeModalBtn(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+
+// Form submit
+function submitForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='✓ Solicitação enviada!';
+  btn.style.background='#22c55e';
+  setTimeout(()=>{btn.textContent='Solicitar Agendamento';btn.style.background='';e.target.reset()},3000);
+}
+
+// Escape key
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn()});
+</script>
+</body>
+</html>
