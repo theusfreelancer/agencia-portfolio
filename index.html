@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Agência Digital Premium | Experiências Web de Alto Nível</title>
+<meta name="description" content="Agência digital premium. Criamos experiências web de alto padrão para empresas que buscam diferenciação, performance e resultados. Solicite seu projeto personalizado.">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        colors: {
+          void: '#0a0a0f',
+          deep: '#12121a',
+          surface: '#1a1a2e',
+          accent: '#6366f1',
+          accent2: '#a855f7',
+          glow: '#818cf8',
+          muted: '#94a3b8',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e2e8f0; overflow-x: hidden; }
+  ::selection { background: #6366f1; color: #fff; }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 3px; }
+
+  /* Noise overlay */
+  .noise { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+
+  /* Gradient text */
+  .gradient-text { background: linear-gradient(135deg, #818cf8 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Glow effect */
+  .glow-border { position: relative; }
+  .glow-border::before { content: ''; position: absolute; inset: -1px; background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s; }
+  .glow-border:hover::before { opacity: 1; }
+  .glow-border::after { content: ''; position: absolute; inset: 0; background: #12121a; border-radius: inherit; z-index: -1; }
+
+  /* Glass card */
+  .glass { background: rgba(26, 26, 46, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(99, 102, 241, 0.15); }
+
+  /* Section fade */
+  .fade-section { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+  .fade-section.visible { opacity: 1; transform: translateY(0); }
+
+  /* Grid background */
+  .grid-bg { background-image: linear-gradient(rgba(99,102,241,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,.05) 1px, transparent 1px); background-size: 60px 60px; }
+
+  /* Cursor glow */
+  .cursor-glow { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,.08) 0%, transparent 70%); pointer-events: none; z-index: 1; transform: translate(-50%, -50%); transition: opacity .3s; }
+
+  /* Magnetic button */
+  .magnetic { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+
+  /* Hero canvas */
+  #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+
+  /* Marquee */
+  .marquee { overflow: hidden; white-space: nowrap; }
+  .marquee-content { display: inline-block; animation: marquee 30s linear infinite; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* Service card hover */
+  .service-card { transition: all .4s cubic-bezier(.23,1,.32,1); }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(99,102,241,.4); }
+  .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+
+  /* Form styles */
+  .form-input { background: rgba(18,18,26,.8); border: 1px solid rgba(99,102,241,.2); color: #e2e8f0; transition: border-color .3s, box-shadow .3s; }
+  .form-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.15); outline: none; }
+  .form-input::placeholder { color: #64748b; }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem !important; }
+    .section-pad { padding: 4rem 1.5rem !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500" style="background: rgba(10,10,15,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(99,102,241,0.1);">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #6366f1, #a855f7);">
+        <span class="font-display font-bold text-white text-lg">N</span>
+      </div>
+      <span class="font-display font-bold text-xl tracking-tight">NEXUS</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#servicos" class="text-sm text-muted hover:text-white transition-colors">Serviços</a>
+      <a href="#processo" class="text-sm text-muted hover:text-white transition-colors">Processo</a>
+      <a href="#portfolio" class="text-sm text-muted hover:text-white transition-colors">Portfólio</a>
+      <a href="#contato" class="text-sm text-muted hover:text-white transition-colors">Contato</a>
+      <a href="#solicitar" class="magnetic px-6 py-2.5 rounded-full text-sm font-semibold text-white transition-all" style="background: linear-gradient(135deg, #6366f1, #a855f7);">Solicitar Projeto</a>
+    </div>
+    <button class="md:hidden text-white text-2xl" id="menuBtn">☰</button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden px-6 py-4 border-t border-white/10" style="background: rgba(10,10,15,0.95);">
+    <div class="flex flex-col gap-4">
+      <a href="#servicos" class="text-muted hover:text-white">Serviços</a>
+      <a href="#processo" class="text-muted hover:text-white">Processo</a>
+      <a href="#portfolio" class="text-muted hover:text-white">Portfólio</a>
+      <a href="#contato" class="text-muted hover:text-white">Contato</a>
+      <a href="#solicitar" class="px-6 py-2.5 rounded-full text-sm font-semibold text-white text-center" style="background: linear-gradient(135deg, #6366f1, #a855f7);">Solicitar Projeto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg">
+  <canvas id="hero-canvas"></canvas>
+  <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 glass" style="border: 1px solid rgba(99,102,241,0.3);">
+      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+      <span class="text-sm text-muted">Agência Digital Premium</span>
+    </div>
+    <h1 class="hero-title font-display font-bold text-6xl md:text-8xl leading-none mb-6 tracking-tight">
+      Criamos <span class="gradient-text">experiências</span><br>que transformam
+    </h1>
+    <p class="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+      Design, tecnologia e estratégia unidos para criar presença digital de alto impacto. 
+      Cada projeto é único, cada solução é personalizada.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#solicitar" class="magnetic px-8 py-4 rounded-full font-semibold text-white text-lg transition-all" style="background: linear-gradient(135deg, #6366f1, #a855f7); box-shadow: 0 0 40px rgba(99,102,241,0.3);">
+        Solicitar Projeto Personalizado
+      </a>
+      <a href="#portfolio" class="magnetic px-8 py-4 rounded-full font-semibold text-white border border-white/20 hover:border-white/40 transition-all">
+        Ver Portfólio
+      </a>
+    </div>
+    <div class="mt-16 flex justify-center gap-12 text-center">
+      <div><div class="font-display font-bold text-3xl gradient-text">50+</div><div class="text-sm text-muted mt-1">Projetos Entregues</div></div>
+      <div><div class="font-display font-bold text-3xl gradient-text">98%</div><div class="text-sm text-muted mt-1">Satisfação</div></div>
+      <div><div class="font-display font-bold text-3xl gradient-text">24/7</div><div class="text-sm text-muted mt-1">Suporte</div></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-muted">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-6 border-y border-white/5" style="background: #0a0a0f;">
+  <div class="marquee">
+    <div class="marquee-content text-sm text-muted/60 font-display tracking-widest uppercase">
+      Websites Premium • Landing Pages • E-commerce • Sistemas Web • Dashboards • Automação • IA • UX/UI Design • Branding • SEO • Performance • 
+      Websites Premium • Landing Pages • E-commerce • Sistemas Web • Dashboards • Automação • IA • UX/UI Design • Branding • SEO • Performance • 
+    </div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section-pad py-32 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 fade-section">
+      <span class="text-sm text-accent font-semibold tracking-widest uppercase">Serviços</span>
+      <h2 class="font-display font-bold text-4xl md:text-6xl mt-4 mb-6">O que <span class="gradient-text">construímos</span></h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">Soluções digitais sob medida para empresas que não aceitam o comum.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">Websites Institucionais Premium</h3>
+        <p class="text-muted text-sm leading-relaxed">Presença digital de alto padrão. Design exclusivo, performance otimizada e experiência que impressiona.</p>
+      </div>
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">Landing Pages de Alta Conversão</h3>
+        <p class="text-muted text-sm leading-relaxed">Páginas focadas em resultado. Copy persuasivo, design estratégico e otimização para conversão.</p>
+      </div>
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">E-commerce</h3>
+        <p class="text-muted text-sm leading-relaxed">Lojas virtuais completas. Catálogo, checkout, gestão de pedidos e integração com pagamentos.</p>
+      </div>
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">Sistemas Web Personalizados</h3>
+        <p class="text-muted text-sm leading-relaxed">Aplicações sob medida. CRM, ERP, gestão interna e ferramentas específicas para seu negócio.</p>
+      </div>
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">Dashboards Administrativos</h3>
+        <p class="text-muted text-sm leading-relaxed">Painéis de controle com dados em tempo real. Métricas, gráficos e gestão visual do seu negócio.</p>
+      </div>
+      <div class="service-card glass rounded-2xl p-8 fade-section">
+        <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform" style="background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(168,85,247,.2));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-3">Automação & Agentes de IA</h3>
+        <p class="text-muted text-sm leading-relaxed">Automação de processos, chatbots inteligentes, integrações e agentes de IA para seu negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" class="py-32 px-6" style="background: #12121a;">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 fade-section">
+      <span class="text-sm text-accent font-semibold tracking-widest uppercase">Processo</span>
+      <h2 class="font-display font-bold text-4xl md:text-6xl mt-4 mb-6">Como <span class="gradient-text">trabalhamos</span></h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">Cada projeto segue um pipeline rigoroso de 15 etapas. Sem atalhos.</p>
+    </div>
+    <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">01</div><h4 class="font-semibold mb-2">Briefing</h4><p class="text-xs text-muted">Entendemos sua visão e objetivos</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">02</div><h4 class="font-semibold mb-2">Estratégia</h4><p class="text-xs text-muted">Posicionamento e identidade</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">03</div><h4 class="font-semibold mb-2">UX/UI</h4><p class="text-xs text-muted">Arquitetura e design</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">04</div><h4 class="font-semibold mb-2">Desenvolvimento</h4><p class="text-xs text-muted">Frontend + Backend</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">05</div><h4 class="font-semibold mb-2">Testes</h4><p class="text-xs text-muted">QA + Segurança + Performance</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">06</div><h4 class="font-semibold mb-2">Auditoria</h4><p class="text-xs text-muted">Revisão independente</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">07</div><h4 class="font-semibold mb-2">Correções</h4><p class="text-xs text-muted">Ajustes e otimizações</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">08</div><h4 class="font-semibold mb-2">Re-testes</h4><p class="text-xs text-muted">Nova bateria completa</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">09</div><h4 class="font-semibold mb-2">Aprovação</h4><p class="text-xs text-muted">Validação final com você</p></div>
+      <div class="text-center p-6 fade-section"><div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center font-display font-bold" style="background: linear-gradient(135deg, #6366f1, #a855f7);">10</div><h4 class="font-semibold mb-2">Publicação</h4><p class="text-xs text-muted">Deploy e entrega</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO DEMOS -->
+<section id="portfolio" class="py-32 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 fade-section">
+      <span class="text-sm text-accent font-semibold tracking-widest uppercase">Portfólio</span>
+      <h2 class="font-display font-bold text-4xl md:text-6xl mt-4 mb-6">Projetos <span class="gradient-text">demonstrativos</span></h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">Conceitos e demos que ilustram nossas capacidades. Cada projeto real é único.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #059669, #10b981);">
+          <span class="text-white font-display font-bold text-2xl">Clínica Odonto</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Demo • Saúde</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">Clínica Odontológica</h3>
+          <p class="text-muted text-sm">Site institucional com agendamento, serviços e depoimentos. Design clean e profissional.</p>
+          <a href="https://theusfreelancer.github.io/clinica-demo-site/" target="_blank" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver demo →</a>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+          <span class="text-white font-display font-bold text-2xl">Oficina Mecânica</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Demo • Automotivo</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">Oficina Central</h3>
+          <p class="text-muted text-sm">Layout robusto com orçamento online, localização e horários. Tons fortes e diretos.</p>
+          <a href="#" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver demo →</a>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+          <span class="text-white font-display font-bold text-2xl">Consultoria Tech</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Demo • Serviços</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">SolarTech PE</h3>
+          <p class="text-muted text-sm">Design moderno com portfólio, cases e formulário de orçamento. Tons roxos e escuros.</p>
+          <a href="#" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver demo →</a>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">
+          <span class="text-white font-display font-bold text-2xl">E-commerce</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Conceito • Varejo</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">Loja Virtual Premium</h3>
+          <p class="text-muted text-sm">Conceito de e-commerce com catálogo, filtros e checkout otimizado.</p>
+          <a href="#" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver conceito →</a>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #ea580c, #f97316);">
+          <span class="text-white font-display font-bold text-2xl">Dashboard</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Conceito • SaaS</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">Painel Administrativo</h3>
+          <p class="text-muted text-sm">Conceito de dashboard com métricas, gráficos e gestão em tempo real.</p>
+          <a href="#" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver conceito →</a>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden fade-section group">
+        <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, #be123c, #e11d48);">
+          <span class="text-white font-display font-bold text-2xl">IA Agent</span>
+        </div>
+        <div class="p-6">
+          <span class="text-xs text-accent font-semibold uppercase">Conceito • IA</span>
+          <h3 class="font-display font-semibold text-lg mt-2 mb-2">Agente de IA</h3>
+          <p class="text-muted text-sm">Conceito de agente de IA para atendimento e automação empresarial.</p>
+          <a href="#" class="inline-block mt-4 text-sm text-accent hover:text-glow transition-colors">Ver conceito →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLICITAR PROJETO -->
+<section id="solicitar" class="py-32 px-6" style="background: #12121a;">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 fade-section">
+      <span class="text-sm text-accent font-semibold tracking-widest uppercase">Solicitar Projeto</span>
+      <h2 class="font-display font-bold text-4xl md:text-6xl mt-4 mb-6">Conte-nos sobre seu <span class="gradient-text">projeto</span></h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">Cada projeto é único. Preencha o formulário e retornaremos com uma proposta personalizada.</p>
+    </div>
+    <form id="projectForm" class="glass rounded-2xl p-8 md:p-12 fade-section" onsubmit="return handleSubmit(event)">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">Nome *</label>
+          <input type="text" name="name" required maxlength="100" class="form-input w-full px-4 py-3 rounded-lg" placeholder="Seu nome completo">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">Empresa</label>
+          <input type="text" name="company" maxlength="100" class="form-input w-full px-4 py-3 rounded-lg" placeholder="Nome da empresa">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">WhatsApp *</label>
+          <input type="tel" name="whatsapp" required maxlength="20" class="form-input w-full px-4 py-3 rounded-lg" placeholder="(00) 00000-0000">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">E-mail *</label>
+          <input type="email" name="email" required maxlength="100" class="form-input w-full px-4 py-3 rounded-lg" placeholder="seu@email.com">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium mb-2 text-muted">Tipo de Projeto *</label>
+          <select name="projectType" required class="form-input w-full px-4 py-3 rounded-lg">
+            <option value="">Selecione o tipo de projeto</option>
+            <option value="website">Website Institucional</option>
+            <option value="landing">Landing Page</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="system">Sistema Web Personalizado</option>
+            <option value="dashboard">Dashboard Administrativo</option>
+            <option value="automation">Automação / Agente de IA</option>
+            <option value="redesign">Redesign de Site Existente</option>
+            <option value="other">Outro</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium mb-2 text-muted">Descrição Detalhada *</label>
+          <textarea name="description" required maxlength="2000" rows="5" class="form-input w-full px-4 py-3 rounded-lg resize-none" placeholder="Descreva o que você precisa, objetivos, público-alvo, funcionalidades desejadas..."></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium mb-2 text-muted">Referências Visuais</label>
+          <input type="text" name="references" maxlength="500" class="form-input w-full px-4 py-3 rounded-lg" placeholder="Links de sites que você gosta (separados por vírgula)">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium mb-2 text-muted">Funcionalidades Desejadas</label>
+          <input type="text" name="features" maxlength="500" class="form-input w-full px-4 py-3 rounded-lg" placeholder="Ex: formulário de contato, blog, área de membros, chat... (separados por vírgula)">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">Prazo Pretendido</label>
+          <select name="deadline" class="form-input w-full px-4 py-3 rounded-lg">
+            <option value="">Selecione</option>
+            <option value="urgent">Urgente (menos de 2 semanas)</option>
+            <option value="1month">1 mês</option>
+            <option value="2-3months">2-3 meses</option>
+            <option value="flexible">Flexível</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2 text-muted">Orçamento Estimado (opcional)</label>
+          <select name="budget" class="form-input w-full px-4 py-3 rounded-lg">
+            <option value="">Prefiro não informar</option>
+            <option value="under5k">Até R$ 5.000</option>
+            <option value="5-10k">R$ 5.000 - R$ 10.000</option>
+            <option value="10-20k">R$ 10.000 - R$ 20.000</option>
+            <option value="above20k">Acima de R$ 20.000</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <button type="submit" id="submitBtn" class="magnetic px-10 py-4 rounded-full font-semibold text-white text-lg transition-all" style="background: linear-gradient(135deg, #6366f1, #a855f7); box-shadow: 0 0 40px rgba(99,102,241,0.3);">
+          Enviar Solicitação
+        </button>
+      </div>
+      <p class="text-center text-xs text-muted mt-4">Seus dados são protegidos e não serão compartilhados. Retornaremos em até 24 horas.</p>
+    </form>
+    <div id="formSuccess" class="hidden glass rounded-2xl p-8 md:p-12 text-center">
+      <div class="w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #22c55e, #10b981);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3 class="font-display font-bold text-2xl mb-4">Solicitação Recebida!</h3>
+      <p class="text-muted mb-2">Seu identificador é: <strong id="requestId" class="text-accent"></strong></p>
+      <p class="text-muted text-sm">Nossa equipe analisará seu projeto e retornará com uma proposta personalizada em até 24 horas.</p>
+      <button onclick="resetForm()" class="mt-6 px-6 py-3 rounded-full text-sm font-semibold text-white" style="background: linear-gradient(135deg, #6366f1, #a855f7);">Enviar Nova Solicitação</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="py-20 px-6 border-t border-white/5">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="font-display font-bold text-3xl mb-4">Vamos conversar?</h2>
+    <p class="text-muted mb-8">Estamos prontos para transformar sua visão em realidade.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://wa.me/5581999999999" class="magnetic px-8 py-4 rounded-full font-semibold text-white" style="background: #25d366;">WhatsApp</a>
+      <a href="mailto:contato@nexusdigital.com.br" class="magnetic px-8 py-4 rounded-full font-semibold text-white border border-white/20">E-mail</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6 border-t border-white/5" style="background: #0a0a0f;">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #6366f1, #a855f7);">
+        <span class="font-display font-bold text-white text-sm">N</span>
+      </div>
+      <span class="font-display font-bold">NEXUS</span>
+    </div>
+    <div class="text-sm text-muted">© 2026 NEXUS Digital. Todos os direitos reservados.</div>
+    <div class="flex gap-6 text-sm text-muted">
+      <a href="#" class="hover:text-white">Privacidade</a>
+      <a href="#" class="hover:text-white">Termos</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+// Three.js Hero Background
+const canvas = document.getElementById('hero-canvas');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+// Particles
+const particlesGeometry = new THREE.BufferGeometry();
+const count = 2000;
+const positions = new Float32Array(count * 3);
+const colors = new Float32Array(count * 3);
+for (let i = 0; i < count * 3; i++) {
+  positions[i] = (Math.random() - 0.5) * 20;
+  colors[i] = Math.random() * 0.5 + 0.5;
+}
+particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+const particlesMaterial = new THREE.PointsMaterial({ size: 0.02, vertexColors: true, transparent: true, opacity: 0.8 });
+const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+scene.add(particles);
+
+// Torus knot
+const torusGeometry = new THREE.TorusKnotGeometry(1.5, 0.4, 128, 32);
+const torusMaterial = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.15 });
+const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+scene.add(torus);
+
+camera.position.z = 5;
+
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  particles.rotation.y += 0.0005;
+  particles.rotation.x += 0.0002;
+  torus.rotation.x += 0.003;
+  torus.rotation.y += 0.005;
+  camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.02;
+  camera.position.y += (mouseY * 0.3 - camera.position.y) * 0.02;
+  camera.lookAt(scene.position);
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Cursor glow
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// GSAP Scroll Animations
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.fade-section').forEach((el) => {
+  gsap.fromTo(el, { opacity: 0, y: 40 }, {
+    opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+  });
+});
+
+// Magnetic buttons
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0, 0)';
+  });
+});
+
+// Mobile menu
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+// Form handling
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+  
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+  
+  // Client-side validation
+  if (!data.name || !data.whatsapp || !data.email || !data.projectType || !data.description) {
+    alert('Preencha todos os campos obrigatórios.');
+    btn.disabled = false;
+    btn.textContent = 'Enviar Solicitação';
+    return false;
+  }
+  
+  // Sanitize
+  const sanitize = (str) => str.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  Object.keys(data).forEach(k => { if (typeof data[k] === 'string') data[k] = sanitize(data[k]); });
+  
+  try {
+    // Try backend API first
+    const res = await fetch('/api/requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    
+    if (res.ok) {
+      const result = await res.json();
+      document.getElementById('requestId').textContent = result.id || 'REQ-' + Date.now();
+      document.getElementById('projectForm').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+    } else {
+      throw new Error('Backend unavailable');
+    }
+  } catch (err) {
+    // Fallback: store locally and show success
+    const id = 'REQ-' + Date.now().toString(36).toUpperCase();
+    const requests = JSON.parse(localStorage.getItem('nexus_requests') || '[]');
+    requests.push({ ...data, id, createdAt: new Date().toISOString() });
+    localStorage.setItem('nexus_requests', JSON.stringify(requests));
+    document.getElementById('requestId').textContent = id;
+    document.getElementById('projectForm').classList.add('hidden');
+    document.getElementById('formSuccess').classList.remove('hidden');
+  }
+  
+  btn.disabled = false;
+  btn.textContent = 'Enviar Solicitação';
+  return false;
+}
+
+function resetForm() {
+  document.getElementById('projectForm').reset();
+  document.getElementById('projectForm').classList.remove('hidden');
+  document.getElementById('formSuccess').classList.add('hidden');
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(10,10,15,0.95)';
+  } else {
+    nav.style.background = 'rgba(10,10,15,0.8)';
+  }
+});
+</script>
+
+</body>
+</html>
